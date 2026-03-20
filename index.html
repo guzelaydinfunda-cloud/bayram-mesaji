@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Mesajı | TR_ROOT</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .cursor {
+            animation: blink 1s infinite;
+            font-weight: bold;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        #terminal {
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let hedef = urlParams.get('hedef');
+        
+        if (!hedef) {
+            hedef = "Kullanıcı";
+        }
+
+        const mesaj = `[+] ROOT LOGIN Başarılı...\n` +
+                      `[+] HEDEF TESPİT EDİLDİ: ${hedef}\n` +
+                      `[+] Sistem taraması başlatılıyor...\n` +
+                      `> Zafiyet bulunamadı. Bağlantı güvenli.\n\n` +
+                      `MESSAGE_PAYLOAD:\n` +
+                      `"Merhaba ${hedef}. Sistemlerine sızmadım, sadece Ramazan Bayramı'nı kutlamak için küçük bir script yazdım. Sağlıklı ve mutlu bayramlar!"\n\n` +
+                      `[!] Güvenli çıkış yapılıyor (Connection Closed)...`;
+
+        let i = 0;
+        const terminal = document.getElementById('terminal');
+
+        function yaz() {
+            if (i < mesaj.length) {
+                terminal.innerHTML += mesaj.charAt(i);
+                i++;
+                setTimeout(yaz, 40); 
+            } else {
+                terminal.innerHTML += '<span class="cursor">_</span>';
+            }
+        }
+
+        window.onload = yaz;
+    </script>
+</body>
+</html>
